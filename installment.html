@@ -45,13 +45,58 @@
       padding-bottom: 48px;
     }
 
+
+    /* 최상단 공통 네비게이션 바 */
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 110;
+    }
+    .top-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .top-nav-brand {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+    .top-nav-links {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .top-nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+    .top-nav-links a:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
     header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
       color: #ffffff;
-      padding: 18px 18px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      padding: 16px 18px 18px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
     }
 
@@ -825,6 +870,7 @@
         margin: 0 !important;
       }
 
+      .top-nav-bar,
       header,
       .export-toolbar,
       .calc-only,
@@ -881,6 +927,17 @@
 </head>
 <body>
 
+<nav class="top-nav-bar no-export" aria-label="주 메뉴">
+  <div class="top-nav-inner">
+    <a class="top-nav-brand" href="index.html">BYD</a>
+    <div class="top-nav-links">
+      <a href="index.html">홈</a>
+      <a href="models/index.html">모델안내</a>
+      <a href="quote.html">견적서</a>
+    </div>
+  </div>
+</nav>
+
 <header>
   <div class="header-inner">
     <div class="header-top">
@@ -909,7 +966,7 @@
       </button>
       <button type="button" class="mode-btn" id="modeDolphinBtn" onclick="setRateMode('dolphin')">
         <span class="m-title">BYD 돌핀 프로모션</span>
-        <span class="m-sub">26.11.16~11.30 원금구간별 금리</span>
+        <span class="m-sub">26.11.16~12.31 원금구간별 금리</span>
       </button>
     </div>
 
@@ -1029,10 +1086,10 @@
         <button type="button" class="quick-cb-btn" id="cbBtn10" onclick="setCbRate(1.0, false)">1.0%</button>
         <button type="button" class="quick-cb-btn" id="cbBtn15" onclick="setCbRate(1.5, false)">1.5%</button>
         <button type="button" class="quick-cb-btn" id="cbBtn20" onclick="setCbRate(2.0, false)">2.0%</button>
-        <button type="button" class="quick-cb-btn dolphin-cb-btn" id="cbBtnDolphin50" onclick="setCbRate(5.0, true)">돌핀 5.0%</button>
+        <button type="button" class="quick-cb-btn dolphin-cb-btn" id="cbBtnDolphin50" onclick="setCbRate(5.0, true)">돌핀 5.0% 이벤트</button>
       </div>
       <div class="cb-promo-notice" id="cbDolphinNotice">
-        BYD DOLPHIN 카드일시불 5.0% (1.0% + 4.0% 추가 캐시백) 선택됨 · 다이렉트 오토 카드일시불 1,000만원 이상 결제 기준이며, 할부/무이자 혜택과 중복 시 추가 캐시백(4.0%)은 제외됩니다.
+        BYD DOLPHIN 5.0% 캐시백 이벤트 적용 (기본 1.0% + 이벤트 추가 4.0%, ~26.12.31) · 다이렉트 오토 카드일시불 1,000만원 이상 결제 기준이며, 할부/무이자 혜택과 중복 시 이벤트 추가 캐시백(4.0%)은 제외됩니다.
       </div>
     </div>
 
@@ -1136,7 +1193,7 @@
 
   <p class="footer-note">
     ※ 카드할부(원리금균등상환)와 일시불 선납금 캐시백은 별도로 산출됩니다.<br/>
-    BYD DOLPHIN 프로모션 금리 및 캐시백은 행사 기간(2026.11.16~2026.11.30) 및 상품 조건에 따라 달라질 수 있습니다.
+    BYD DOLPHIN 프로모션 금리 및 캐시백은 행사 기간(2026.11.16~2026.12.31) 및 상품 조건에 따라 달라질 수 있습니다.
   </p>
 </div>
 
@@ -1331,7 +1388,7 @@
 
     document.getElementById("qDownPay").textContent = `${formatNumber(downPay)} 원`;
     document.getElementById("qCbRate").textContent = isDolphinCbSelected
-      ? `${cbRate.toFixed(1)}% (돌핀 프로모션)`
+      ? `${cbRate.toFixed(1)}% (돌핀 이벤트 적용)`
       : `${cbRate.toFixed(1)}%`;
     document.getElementById("qCbAmount").textContent = `+ ${formatNumber(cbAmount)} 원`;
 
@@ -1578,11 +1635,11 @@
 
     if (isDolphinCbSelected) {
       dolphinBtn.className = "quick-cb-btn dolphin-cb-btn active";
-      badge.textContent = "돌핀 5.0% 캐시백";
+      badge.textContent = "돌핀 5.0% 이벤트 적용";
       badge.className = "title-tag tag-dolphin";
       notice.className = "cb-promo-notice visible";
       highlight.className = "cashback-highlight dolphin-cb-highlight";
-      label.textContent = "돌핀 5.0% 캐시백금액";
+      label.textContent = "돌핀 5.0% 이벤트 캐시백";
     } else {
       dolphinBtn.className = "quick-cb-btn dolphin-cb-btn";
       badge.textContent = "일시불 결제분";
