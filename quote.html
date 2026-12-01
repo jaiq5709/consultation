@@ -41,52 +41,58 @@
     }
 
 
-    /* 최상단 공통 네비게이션 바 */
+    /* 최상단 공통 네비게이션 바 (index.html 기준 통일) */
     .top-nav-bar {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 110;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
     }
     .top-nav-inner {
-      max-width: 760px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .top-nav-brand {
-      font-size: 15px;
+      font-size: 1.15rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--text-main);
+      letter-spacing: 0.08em;
+      color: #111827;
       text-decoration: none;
+    }
+    .top-nav-brand span {
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: #5b6472;
+      letter-spacing: 0;
+      margin-left: 8px;
     }
     .top-nav-links {
       display: flex;
       gap: 6px;
-      align-items: center;
       flex-wrap: wrap;
+      align-items: center;
     }
     .top-nav-links a {
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-sub);
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
-      transition: all 0.15s;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: #5b6472;
+      text-decoration: none;
+      transition: 0.18s;
     }
-    .top-nav-links a:hover {
-      background: var(--primary-light);
-      color: var(--primary);
-      border-color: var(--primary);
+    .top-nav-links a:hover,
+    .top-nav-links a.active {
+      background: #eaf3ff;
+      color: #0066cc;
     }
 
     header {
@@ -1246,11 +1252,13 @@
 
 <nav class="top-nav-bar no-print" aria-label="주 메뉴">
   <div class="top-nav-inner">
-    <a class="top-nav-brand" href="index.html">BYD</a>
+    <a class="top-nav-brand" href="index.html">BYD <span>차량 안내 · 계산기 허브</span></a>
     <div class="top-nav-links">
       <a href="index.html">홈</a>
-      <a href="models/index.html">모델안내</a>
+      <a href="models/index.html">모델 안내</a>
+      <a href="quote.html" class="active">견적서</a>
       <a href="installment.html">삼성카드 할부</a>
+      <a href="charging.html">충전비 계산</a>
     </div>
   </div>
 </nav>
