@@ -33,7 +33,7 @@
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 64px 24px 80px;
+      padding: 40px 24px 80px;
     }
 
     .page-header {
@@ -172,7 +172,7 @@
       padding: 44px 40px;
       border-radius: 4px;
       position: sticky;
-      top: 40px;
+      top: 84px;
     }
 
     .estimate-tag {
@@ -273,9 +273,75 @@
         padding: 40px 20px 60px;
       }
     }
+
+    /* 최상단 공통 네비게이션 바 */
+    .top-nav-bar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e5e8eb;
+      position: sticky;
+      top: 0;
+      z-index: 110;
+    }
+    .top-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-nav-brand {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #111827;
+      text-decoration: none;
+    }
+    .top-nav-links {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .top-nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4e5968;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: #f9fafb;
+      border: 1px solid #e5e8eb;
+      transition: all 0.15s;
+    }
+    .top-nav-links a:hover {
+      background: #eef4fc;
+      color: #1a4b8c;
+      border-color: #1a4b8c;
+    }
+    @media print {
+      .top-nav-bar {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body>
+
+  <nav class="top-nav-bar" aria-label="주 메뉴">
+    <div class="top-nav-inner">
+      <a class="top-nav-brand" href="index.html">BYD</a>
+      <div class="top-nav-links">
+        <a href="index.html">홈</a>
+        <a href="models/index.html">모델안내</a>
+        <a href="quote.html">견적서</a>
+        <a href="installment.html">삼성카드 할부</a>
+      </div>
+    </div>
+  </nav>
 
   <main class="container">
     <div class="page-header">
